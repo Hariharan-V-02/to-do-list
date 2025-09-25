@@ -23,6 +23,7 @@ import { TodoItem } from '../components/TodoItem';
 import { AddTodoForm } from '../components/AddTodoForm';
 import { SearchBar } from '../components/SearchBar';
 import { CategoryFilter } from '../components/CategoryFilter';
+import GitHubIcon from "@mui/icons-material/GitHub";
 
 const Index = () => {
   const { isDarkMode, toggleTheme } = useTheme();
@@ -255,21 +256,38 @@ const Index = () => {
 
         {/* Footer */}
         <Box
-          sx={{
-            mt: 4,
-            pt: 3,
-            borderTop: (theme) => `1px solid ${theme.palette.divider}`,
-            textAlign: 'center',
-          }}
+      sx={{
+        mt: 4,
+        pt: 3,
+        borderTop: (theme) => 1px solid ${theme.palette.divider},
+        textAlign: "center",
+      }}
+    >
+      <Typography
+        variant="body2"
+        sx={{ color: (theme) => theme.palette.text.secondary }}
+      >
+        Developed by{" "}
+        <Link
+          href="https://github.com/Hariharan-V-02/to-do-list"
+          target="_blank"
+          rel="noopener noreferrer"
+          underline="hover"
+          sx={{ fontWeight: 500 }}
         >
-          <Typography
-            variant="body2"
-            sx={{ color: (theme) => theme.palette.text.secondary }}
-          >
-            Made with Hariharan
-          </Typography>
-        </Box>
-      </Container>
+          Hariharan V
+        </Link>
+      </Typography>
+
+      <IconButton
+        component="a"
+        href="https://github.com/Hariharan-V-02/to-do-list"
+        target="_blank"
+        rel="noopener noreferrer"
+        sx={{ mt: 1 }}
+      >
+        <GitHubIcon />
+      </IconButton>
     </Box>
   );
 };
